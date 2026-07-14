@@ -1,11 +1,12 @@
-import  express, { Router }  from "express";
+import  express  from "express";
+import {signup} from '../controllers/auth.controller.js'
+
 
 const router =express.Router()
 
+console.log('stage auth')
+router.post('/signup',signup)
 
-router.post('/signup',(req,res)=>{
-    res.send('signup endpoint')
-})
 router.post('/login',(req,res)=>{
     res.send('login endpoint')
 })
