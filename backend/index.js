@@ -13,7 +13,6 @@ const __dirname = path.resolve()
 const PORT = process.env.PORT
 
 app.use(express.json())
-console.log('stage index')
 
 app.use('/api/auth',authRoutes)
 app.use('/api/messages',messageRoutes)

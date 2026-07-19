@@ -5,12 +5,10 @@ import { generateToken } from '../models/utils.js'
 
 export const signup = async (req,res) =>{
     const {fullName,email,password} = req.body
-    console.log('stage1')
     try {
         if(!fullName || !email || !password) return res.status(400).json({Message:"all fields are required"})
 
-        if (password.length() < 6) return res.status(400).json({Message:"password must be atleats 6 characters"})
-
+        if (password.length < 6) return res.status(400).json({Message:"password must be atleats 6 characters"})
 
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if(!emailRegex.test(email)) return res.status(400).json({Message:"invalid email formate"})
@@ -20,6 +18,7 @@ export const signup = async (req,res) =>{
 
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(password,salt)
+        console.log('stage 1')
 
         const newUser = new User({
             fullName,
@@ -28,9 +27,15 @@ export const signup = async (req,res) =>{
         })
         
         if(newUser) {
-            generateToken(newUser._id,res)
-            await newUser.save()
-            res.status(200).json({
+            //save the user first and give the token to the user 
+            //to pervent from provideing the token without save it in database 
+            const savedUser = await newUser.save() 
+            generateToken(savedUser._id,res)
+
+            //generateToken(newUser._id,res)
+            //await newUser.save()
+            
+            res.status(201).json({
                 _id:newUser._id,
                 email:newUser.email,
                 profilePic:newUser.profilePic,
@@ -44,15 +49,5 @@ export const signup = async (req,res) =>{
     } catch (error) {
         console.log("error in signup block",error)
         res.status(500).json({Message:"internal server error"})
-    }
-}
-
-export const login = async (req,res)=>{
-    try {
-        const {email,password} = req.body
-
-        if(!email || !password)
-    } catch (error) {
-        
     }
 }
