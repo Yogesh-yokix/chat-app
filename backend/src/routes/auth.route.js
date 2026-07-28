@@ -4,14 +4,9 @@ import {signup} from '../controllers/auth.controller.js'
 
 const router =express.Router()
 
-console.log('stage auth')
 router.post('/signup',signup)
 
-router.post('/login',(req,res)=>{
-    res.send('login endpoint')
-})
-router.post('/logout',(req,res)=>{
-    res.send('logout endpoint')
-})
+router.post('/login',login)
+router.post('/logout',logout)
 
 export default router
